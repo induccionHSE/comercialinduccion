@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Catálogo HSEQ – Soluciones Interactivas</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ======= VARIABLES ======= */
+    :root {
+      --azul-oscuro: #0a1e3d;
+      --azul-medio: #1a5096;
+      --azul-claro: #2b7cff;
+      --azul-bright: #4da3ff;
+      --azul-glow: rgba(43,124,255,0.15);
+      --fondo: #f0f3f8;
+      --fondo-warm: #f8f6f3;
+      --texto: #1e293b;
+      --texto-secondary: #64748b;
+      --naranja: #f97316;
+      --naranja-bright: #fb923c;
+      --naranja-glow: rgba(249,115,22,0.12);
+      --blanco: #ffffff;
+      --verde: #16a34a;
+      --verde-bright: #22c55e;
+      --verde-glow: rgba(22,163,74,0.1);
+      --rojo: #dc2626;
+      --rojo-soft: #fef2f2;
+      --gris-claro: #e2e8f0;
+      --gris-medio: #94a3b8;
+      --shadow-xs: 0 1px 2px rgba(0,0,0,0.05);
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.06);
+      --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1);
+      --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1);
+      --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1);
+      --shadow-glow: 0 0 40px rgba(26,80,150,0.08);
+      --radio: 12px;
+      --radio-lg: 20px;
+      --radio-xl: 24px;
+      --header-h: 64px;
+      --progress-h: 4px;
+      --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-spring: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.7;
+      background-color: var(--fondo);
+      color: var(--texto);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      opacity: 0.025;
+      pointer-events: none;
+      z-index: 9999;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 200px;
+    }
+
+    /* ======= HEADER ======= */
+    header {
+      background: var(--azul-oscuro);
+      color: var(--blanco);
+      padding: 0 20px;
+      height: var(--header-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .header-left { display: flex; align-items: center; gap: 12px; }
+
+    .header-badge {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 8px;
+      padding: 4px 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      font-family: var(--font-display);
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+      transition: all var(--transition);
+    }
+
+    .header-section-name {
+      font-size: 0.8rem;
+      font-weight: 500;
+      opacity: 0.7;
+      max-width: 240px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      transition: opacity var(--transition);
+    }
+
+    .header-logos {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    /* ======= BARRA DE PROGRESO ======= */
+    #barraProgreso {
+      height: var(--progress-h);
+      background: linear-gradient(90deg, var(--naranja), var(--naranja-bright), #fbbf24);
+      width: 0%;
+      transition: width 0.6s var(--ease-out-expo);
+      position: sticky;
+      top: var(--header-h);
+      z-index: 1001;
+      box-shadow: 0 0 12px rgba(249,115,22,0.5);
+    }
+
+    .progress-pct {
+      position: sticky;
+      top: calc(var(--header-h) + var(--progress-h) + 4px);
+      z-index: 1001;
+      text-align: right;
+      padding-right: 16px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      font-family: var(--font-display);
+      color: var(--naranja);
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+      height: 0;
+    }
+    .progress-pct.visible { opacity: 1; }
+
+    /* ======= NAV DOTS (lateral) ======= */
+    #navDots {
+      position: fixed;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      z-index: 900;
+    }
+
+    .nav-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(10,30,61,0.15);
+      cursor: pointer;
+      transition: all var(--transition-spring);
+      border: none;
+      padding: 0;
+      position: relative;
+    }
+
+    .nav-dot:hover {
+      background: var(--azul-medio);
+      transform: scale(1.6);
+    }
+
+    .nav-dot::before {
+      content: attr(aria-label);
+      position: absolute;
+      right: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--azul-oscuro);
+      color: white;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+
+    .nav-dot:hover::before { opacity: 1; }
+    .nav-dot.active { background: var(--naranja); transform: scale(1.8); box-shadow: 0 0 0 3px rgba(249,115,22,0.2); }
+    .nav-dot.visited { background: var(--azul-claro); }
+
+    /* ======= CONTENEDOR ======= */
+    .container {
+      background-color: var(--blanco);
+      padding: 40px 44px;
+      max-width: 920px;
+      margin: 24px auto 100px;
+      border-radius: var(--radio-xl);
+      box-shadow: var(--shadow-glow), var(--shadow-xl);
+      position: relative;
+      overflow: hidden;
+      touch-action: pan-y;
+    }
+
+    .container::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--azul-medio), var(--naranja), var(--azul-claro));
+    }
+
+    /* ======= SECCIONES ======= */
+    section { display: none; opacity: 0; }
+    section.active { display: block; animation: sectionEnter 0.55s var(--ease-out-expo) forwards; }
+    section.exit-left { display: block; animation: exitLeft 0.35s var(--ease-out-expo) forwards; }
+    section.exit-right { display: block; animation: exitRight 0.35s var(--ease-out-expo) forwards; }
+
+    @keyframes sectionEnter { from { opacity: 0; transform: translateY(24px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes exitLeft { from { opacity: 1; transform: translateX(0); } to { opacity: 0; transform: translateX(-60px); } }
+    @keyframes exitRight { from { opacity: 1; transform: translateX(0); } to { opacity: 0; transform: translateX(60px); } }
+
+    /* Staggered children */
+    section.active .stagger { animation: staggerIn 0.5s var(--ease-out-expo) both; }
+    section.active .stagger:nth-child(1) { animation-delay: 0.06s; }
+    section.active .stagger:nth-child(2) { animation-delay: 0.12s; }
+    section.active .stagger:nth-child(3) { animation-delay: 0.18s; }
+    section.active .stagger:nth-child(4) { animation-delay: 0.24s; }
+    section.active .stagger:nth-child(5) { animation-delay: 0.30s; }
+    section.active .stagger:nth-child(6) { animation-delay: 0.36s; }
+    section.active .stagger:nth-child(7) { animation-delay: 0.42s; }
+    section.active .stagger:nth-child(8) { animation-delay: 0.48s; }
+    section.active .stagger:nth-child(9) { animation-delay: 0.54s; }
+    section.active .stagger:nth-child(10) { animation-delay: 0.60s; }
+    section.active .stagger:nth-child(11) { animation-delay: 0.66s; }
+    section.active .stagger:nth-child(12) { animation-delay: 0.72s; }
+
+    @keyframes staggerIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ======= SECCIÓN INTRO ESPECIAL ======= */
+    .intro-hero { text-align: center; padding: 16px 0 24px; }
+    .intro-hero .logo-grande { width: 100px; margin-bottom: 24px; font-size: 4rem; filter: drop-shadow(0 8px 24px rgba(26,80,150,0.15)); animation: floatSlow 5s ease-in-out infinite; }
+    @keyframes floatSlow { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } }
+    .intro-hero h1 { font-family: var(--font-display); font-size: 2rem; font-weight: 700; color: var(--azul-oscuro); margin: 0 0 6px; line-height: 1.15; letter-spacing: -0.5px; }
+    .intro-hero h1 span { background: linear-gradient(135deg, var(--naranja), #f59e0b); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .intro-hero .subtitle { color: var(--texto-secondary); font-size: 0.95rem; margin-bottom: 28px; font-weight: 400; }
+    .intro-obligatorio { background: #eff6ff; border: 1px solid #bfdbfe; border-left: 4px solid var(--azul-claro); border-radius: var(--radio); padding: 16px 20px; display: flex; align-items: center; gap: 14px; text-align: left; margin-bottom: 20px; }
+    .intro-obligatorio .ico { font-size: 1.8rem; flex-shrink: 0; }
+    .intro-obligatorio p { font-size: 0.9rem; color: #1e3a8a; margin: 0;}
+    .intro-obligatorio p strong { color: #1e3a8a; }
+
+    .welcome-footer { background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1px solid #bbf7d0; border-radius: var(--radio); padding: 16px; color: #166534; font-weight: 600; font-size: 0.93rem; }
+
+    /* ======= TITULOS ======= */
+    h2 { font-family: var(--font-display); color: var(--azul-oscuro); font-weight: 700; font-size: 1.35rem; margin: 0 0 20px; padding-bottom: 14px; border-bottom: 1px solid var(--gris-claro); position: relative; letter-spacing: -0.3px; }
+    h2::after { content: ''; position: absolute; bottom: -1px; left: 0; width: 48px; height: 3px; background: linear-gradient(90deg, var(--naranja), var(--naranja-bright)); border-radius: 2px; }
+    .section-number { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; background: var(--azul-oscuro); color: white; border-radius: 9px; font-size: 0.8rem; font-weight: 700; margin-right: 10px; vertical-align: middle; flex-shrink: 0; font-family: var(--font-display); }
+    h4 { font-family: var(--font-display); margin: 0 0 8px; color: var(--azul-oscuro); font-weight: 600; font-size: 0.95rem; }
+    a { color: var(--azul-claro); text-decoration: none; font-weight: 600; transition: color var(--transition); border-bottom: 1px solid transparent; }
+    a:hover { color: var(--azul-oscuro); border-bottom-color: var(--azul-oscuro); }
+    ul { padding-left: 18px; margin-bottom: 12px; }
+    li { margin-bottom: 6px; }
+    p { margin-top: 0; }
+
+    /* ======= MASCOTA FLOTANTE ======= */
+    .mascota { float: right; width: 56px; font-size: 3rem; margin: 0 0 14px 16px; animation: floatSlow 4s ease-in-out infinite; }
+
+    /* ======= IMAGEN SECCIÓN ======= */
+    .imagen-seccion { text-align: center; margin: 20px 0; }
+    .imagen-seccion img { max-width: 100%; height: auto; max-height: 340px; border-radius: var(--radio); box-shadow: var(--shadow-lg); transition: transform var(--transition); }
+    .imagen-seccion img:hover { transform: scale(1.01); }
+    .plano-container { text-align: center; border: 2px dashed var(--gris-claro); padding: 14px; background: var(--fondo); border-radius: var(--radio); margin-bottom: 20px; }
+
+    /* ======= CARDS ======= */
+    .card { background: var(--blanco); border: 1px solid var(--gris-claro); border-left: 4px solid var(--azul-claro); padding: 18px 20px; margin-bottom: 14px; border-radius: var(--radio); box-shadow: var(--shadow-xs); transition: transform var(--transition), box-shadow var(--transition); }
+    .card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .card-icon { width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; margin-bottom: 10px; background: var(--fondo); }
+
+    /* ======= ACORDEÓN ======= */
+    details { background: var(--blanco); border: 1px solid var(--gris-claro); border-left: 4px solid var(--azul-medio); padding: 14px 18px; margin-bottom: 8px; border-radius: var(--radio); cursor: pointer; box-shadow: var(--shadow-xs); transition: all var(--transition); }
+    details:hover { background: #fafcff; border-left-color: var(--azul-claro); }
+    details summary { font-family: var(--font-display); font-weight: 600; font-size: 0.93rem; color: var(--azul-oscuro); display: flex; justify-content: space-between; align-items: center; list-style: none; gap: 10px; }
+    details summary::-webkit-details-marker { display: none; }
+    details summary::after { content: '+'; font-size: 1.1rem; font-weight: 400; transition: transform var(--transition); opacity: 0.4; flex-shrink: 0; font-family: var(--font-display); }
+    details[open] summary::after { content: '−'; opacity: 0.8; }
+    details[open] { border-left-color: var(--naranja); background: #fffdf7; box-shadow: var(--shadow-sm); }
+    details > p, details > ul { margin-top: 12px; font-size: 0.9rem; }
+
+    /* ======= RISK CARDS ======= */
+    .risk-tag { font-size: 0.65rem; font-weight: 700; padding: 2px 8px; border-radius: 5px; white-space: nowrap; font-family: var(--font-display); }
+    .risk-preventiva { background: #f0fdf4; color: #16a34a; font-size: 0.82rem; font-weight: 600; padding: 8px 12px; border-radius: var(--radio); margin-top: 10px; display: block; border: 1px solid #bbf7d0; }
+
+    /* ======= REGLAS DE ORO ======= */
+    .rules-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .rule-card { background: var(--blanco); border: 1px solid var(--gris-claro); border-top: 3px solid var(--azul-oscuro); padding: 22px 18px 16px; border-radius: var(--radio); box-shadow: var(--shadow-xs); transition: transform var(--transition), box-shadow var(--transition); position: relative; }
+    .rule-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); border-top-color: var(--naranja); }
+    .rule-num { position: absolute; top: -12px; left: 16px; width: 24px; height: 24px; background: var(--azul-oscuro); color: white; border-radius: 7px; font-size: 0.72rem; font-weight: 700; font-family: var(--font-display); display: flex; align-items: center; justify-content: center; }
+    .rule-card h4 { font-size: 0.88rem; padding-top: 2px; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--gris-claro); }
+    .rule-card ul { padding-left: 16px; margin: 0; font-size: 0.85rem; color: var(--texto-secondary); }
+    .rule-card li { margin-bottom: 5px; }
+
+    /* ======= ESTILOS MINI JUEGOS ======= */
+    .game-container { background: var(--fondo-warm); border: 2px dashed var(--naranja-bright); border-radius: var(--radio-lg); padding: 24px 20px; text-align: center; margin-top: 24px; margin-bottom: 24px; box-shadow: var(--shadow-sm); }
+    .game-title { font-family: var(--font-display); font-weight: 700; color: var(--azul-oscuro); margin-bottom: 10px; font-size: 1.15rem; }
+    .game-item { font-size: 1.05rem; font-weight: 700; color: var(--azul-oscuro); background: white; padding: 14px 20px; border-radius: var(--radio); display: inline-block; margin-bottom: 20px; box-shadow: var(--shadow-md); border: 1px solid var(--gris-claro); transition: transform 0.3s; }
+    .game-bins { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .game-bin { padding: 12px 16px; border-radius: 12px; font-weight: 700; font-family: var(--font-display); font-size: 0.88rem; cursor: pointer; border: 2px solid transparent; flex: 1 1 100px; transition: transform 0.2s, box-shadow 0.2s; -webkit-tap-highlight-color: transparent; }
+    .game-bin:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .game-bin:active { transform: translateY(0); }
+    
+    .game-bin.blanco { background: #fff; border-color: #cbd5e1; color: #334155; }
+    .game-bin.verde { background: #f0fdf4; border-color: #4ade80; color: #166534; }
+    .game-bin.negro { background: #1e293b; border-color: #0f172a; color: #f1f5f9; }
+    .game-bin.rojo { background: #fef2f2; border-color: #f87171; color: #991b1b; }
+    .game-bin.rutina { background: #f0fdf4; border-color: #4ade80; color: #166534; }
+    .game-bin.permiso { background: #fef2f2; border-color: #f87171; color: #991b1b; }
+    .game-feedback { margin-top: 18px; font-weight: 700; min-height: 24px; font-size: 0.95rem; }
+
+    /* ======= EXTINTORES ======= */
+    .extintor-container { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+    .extintor-card { flex: 1 1 230px; max-width: 280px; border-radius: var(--radio); padding: 20px 16px; box-shadow: var(--shadow-sm); text-align: center; background: white; border: 1px solid var(--gris-claro); transition: transform var(--transition), box-shadow var(--transition); }
+    .extintor-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .ext-abc { border-bottom: 4px solid #eab308; }
+    .ext-co2 { border-bottom: 4px solid #dc2626; }
+    .ext-agua { border-bottom: 4px solid #16a34a; }
+    .extintor-uso { font-size: 0.8rem; color: var(--texto-secondary); background: var(--fondo); border-radius: 8px; padding: 8px 10px; margin-top: 10px; }
+
+    /* ======= CHECKLIST ======= */
+    .checklist-list { list-style: none; padding: 0; margin-bottom: 0; }
+    .checklist-list li { margin-bottom: 8px; background: var(--blanco); padding: 12px 16px; border: 1px solid var(--gris-claro); border-radius: var(--radio); display: flex; align-items: center; transition: all var(--transition); }
+    .checklist-list li:hover { background: #fafcff; border-color: var(--azul-claro); }
+    .checklist-list li.checked-ok { background: #f0fdf4; border-color: var(--verde); }
+    .checklist-list li.checked-ok label span { text-decoration: line-through; opacity: 0.7; }
+    .checklist-list label { cursor: pointer; width: 100%; display: flex; align-items: center; gap: 12px; font-size: 0.9rem; }
+    .checklist-list input[type=checkbox] { width: 20px; height: 20px; flex-shrink: 0; accent-color: var(--verde); cursor: pointer; border-radius: 4px; }
+    .checklist-progress { background: var(--gris-claro); border-radius: 50px; height: 6px; margin-bottom: 16px; overflow: hidden; }
+    .checklist-progress-bar { height: 100%; background: linear-gradient(90deg, var(--verde), var(--verde-bright)); border-radius: 50px; transition: width 0.5s var(--ease-out-expo); }
+    .checklist-count { font-size: 0.78rem; color: var(--texto-secondary); text-align: right; margin-bottom: 6px; font-family: var(--font-display); font-weight: 600; }
+    .advertencia-checklist { background: #fef2f2; color: #dc2626; padding: 14px 18px; border: 1px solid #fecaca; border-left: 4px solid var(--rojo); border-radius: var(--radio); margin-top: 16px; font-weight: 600; animation: shake 0.5s var(--ease-out-expo); }
+
+    /* ======= EMERGENCIA ======= */
+    .emergency-banner { background: linear-gradient(135deg, #1e293b, #0f172a); color: white; padding: 18px 20px; border-radius: var(--radio); margin-bottom: 20px; display: flex; align-items: center; gap: 14px; box-shadow: 0 4px 16px rgba(15,23,42,0.3); position: relative; overflow: hidden; }
+    .emergency-banner::after { content: ''; position: absolute; inset: 0; border: 2px solid rgba(255,255,255,0.1); border-radius: var(--radio); pointer-events: none; }
+    .emergency-banner .e-ico { font-size: 2rem; flex-shrink: 0; }
+    .emergency-banner .e-text { font-size: 0.9rem; font-weight: 400; }
+    .emergency-banner .e-text strong { font-family: var(--font-display); font-size: 1.05rem; display: block; margin-bottom: 2px; color: #60a5fa;}
+
+    .proceso-steps { display: flex; flex-direction: column; gap: 0; margin-bottom: 18px; }
+    .paso-item { display: flex; gap: 14px; align-items: flex-start; padding-bottom: 16px; position: relative; }
+    .paso-item:not(:last-child)::after { content: ''; position: absolute; left: 17px; top: 38px; width: 2px; bottom: 0; background: linear-gradient(to bottom, var(--azul-claro), transparent); }
+    .paso-num { width: 34px; height: 34px; border-radius: 10px; background: var(--azul-oscuro); color: white; font-weight: 700; font-size: 0.82rem; font-family: var(--font-display); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .paso-body { padding-top: 4px; }
+    .paso-body strong { display: block; font-size: 0.92rem; color: var(--azul-oscuro); margin-bottom: 2px; font-family: var(--font-display); }
+    .paso-body span { font-size: 0.84rem; color: var(--texto-secondary); }
+
+    /* ======= CIERRE ======= */
+    .cierre-hero { text-align: center; padding: 10px 0 24px; }
+    .cierre-trophy { font-size: 4rem; display: block; margin-bottom: 14px; animation: bounce 2s ease-in-out infinite; }
+    @keyframes bounce { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-10px) scale(1.05); } }
+    .cierre-hero h2 { font-size: 1.6rem; border: none; padding: 0; margin-bottom: 8px; }
+    .cierre-hero h2::after { display: none; }
+    .cierre-hero p { color: var(--texto-secondary); }
+
+    .video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-bottom: 28px; }
+    .video-card { background: var(--fondo); border: 1px solid var(--gris-claro); border-radius: var(--radio); padding: 20px; text-align: center; transition: transform var(--transition), box-shadow var(--transition); }
+    .video-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .video-card .v-ico { font-size: 2rem; margin-bottom: 8px; }
+    .video-card h4 { color: var(--azul-oscuro); margin-bottom: 6px; font-size: 0.9rem; }
+    .video-card a { font-size: 0.85rem; }
+
+    .final-button { display: inline-flex; align-items: center; gap: 10px; background: var(--verde); color: white; padding: 16px 44px; border-radius: var(--radio); font-family: var(--font-display); font-weight: 700; text-decoration: none; font-size: 1.05rem; transition: all var(--transition); box-shadow: 0 4px 14px rgba(22,163,74,0.35); border: none; }
+    .final-button:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(22,163,74,0.45); color: white; border-bottom: none; }
+
+    .qr-box { text-align: center; background: var(--fondo); padding: 28px 20px; border-radius: var(--radio); border: 2px dashed var(--gris-claro); max-width: 340px; margin: 0 auto; }
+    .qr-box p { font-weight: 700; color: var(--azul-oscuro); margin-bottom: 14px; font-family: var(--font-display); }
+
+    /* ======= BOTONES NAV ======= */
+    .nav-buttons { display: flex; justify-content: space-between; align-items: center; margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--gris-claro); gap: 12px; }
+    .nav-btn { display: inline-flex; align-items: center; gap: 8px; background: var(--azul-oscuro); color: white; font-family: var(--font-display); font-weight: 600; padding: 12px 28px; border: none; border-radius: var(--radio); cursor: pointer; transition: all var(--transition); box-shadow: var(--shadow-md); font-size: 0.9rem; -webkit-tap-highlight-color: transparent; }
+    .nav-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+    .nav-btn:active { transform: translateY(0); box-shadow: var(--shadow-sm); }
+    .nav-btn-prev { background: var(--blanco); color: var(--texto); border: 1px solid var(--gris-claro); }
+    .nav-btn-prev:hover { background: var(--fondo); }
+    .nav-step-counter { font-size: 0.78rem; color: var(--texto-secondary); font-weight: 600; text-align: center; flex: 1; font-family: var(--font-display); }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .video-wrapper { position: relative; width: 100%; height: 0; padding-bottom: 56.25%; margin-bottom: 20px; border-radius: var(--radio); overflow: hidden; box-shadow: var(--shadow-lg); }
+    .video-wrapper iframe { position: absolute; width: 100%; height: 100%; border: none; }
+    .swipe-hint { display: none; text-align: center; padding: 8px; font-size: 0.72rem; color: var(--texto-secondary); opacity: 0.6; animation: swipeHint 2s ease-in-out infinite; }
+    @keyframes swipeHint { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(8px); } }
+
+    .sr-only, #liveAnnouncer { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    :focus-visible { outline: 2px solid var(--azul-claro); outline-offset: 2px; }
+    button:focus:not(:focus-visible) { outline: none; }
+
+    /* ======= RESPONSIVE ======= */
+    @media screen and (max-width: 768px) {
+      .container { padding: 24px 18px; margin: 12px 8px 80px; border-radius: var(--radio-lg); }
+      .header-section-name { display: none; }
+      .grid-2 { grid-template-columns: 1fr; gap: 16px; } 
+      .rules-grid { grid-template-columns: 1fr; }
+      .proceso-steps { padding-left: 0; }
+      .paso-item:not(:last-child)::after { left: 16px; }
+      .nav-buttons { flex-wrap: wrap; }
+      .nav-btn { padding: 11px 20px; font-size: 0.85rem; width: 100%; justify-content: center; margin-bottom: 8px;}
+      .nav-step-counter { order: -1; width: 100%; margin-bottom: 12px;}
+      #navDots { display: none; }
+      .intro-hero h1 { font-size: 1.6rem; }
+      .cierre-hero h2 { font-size: 1.4rem; }
+      .final-button { padding: 14px 28px; font-size: 0.95rem; width: 100%; justify-content: center;}
+      .swipe-hint { display: block; }
+      .card[style*="border-left-color: var(--texto)"] > div { flex-direction: column; }
+    }
+
+    @media screen and (max-width: 480px) {
+      header { padding: 0 14px; }
+      .header-badge { font-size: 0.7rem; padding: 3px 10px; }
+      .container { padding: 20px 14px; }
+      .intro-obligatorio { flex-direction: column; align-items: flex-start; text-align: left; }
+      .intro-obligatorio .ico { margin-bottom: 8px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="liveAnnouncer" aria-live="polite" aria-atomic="true"></div>
+
+<header role="banner">
+  <div class="header-left">
+    <div class="header-badge" id="headerBadge" aria-label="Sección actual">1 / 13</div>
+    <div>
+      <div class="header-section-name" id="headerSectionName">Catálogo de Funcionalidades</div>
+    </div>
+  </div>
+  <div class="header-logos">
+    HSEQ · Interactive Solutions
+  </div>
+</header>
+
+<div id="barraProgreso" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso"></div>
+<div class="progress-pct" id="progressPct" aria-hidden="true"></div>
+
+<nav id="navDots" aria-label="Navegación rápida entre secciones"></nav>
+
+<main class="container" id="mainContainer" role="main">
+
+  <section class="active" data-title="Demo: El Futuro de la Inducción" aria-label="Sección 1">
+    <div class="intro-hero">
+      <div class="logo-grande">🚀</div>
+      <h1>Demo Comercial:<br><span>Inducciones HSEQ Interactivas</span></h1>
+      <p class="subtitle">Transforme la capacitación normativa en una experiencia que sus empleados realmente recuerden.</p>
+
+      <div class="intro-obligatorio stagger">
+        <span class="ico">💡</span>
+        <p><strong>El problema:</strong> Las inducciones tradicionales con diapositivas aburridas generan baja retención, bostezos y un cumplimiento meramente "de papel".</p>
+      </div>
+
+      <div class="welcome-footer stagger">
+        ✅ <strong>La solución:</strong> Esta herramienta es un ejemplo funcional de cómo podemos digitalizar el conocimiento de su empresa, haciéndolo <strong>medible, interactivo y accesible</strong> desde cualquier dispositivo. Navegue para descubrir las funcionalidades.
+      </div>
+    </div>
+  </section>
+
+  <section data-title="Micro-Learning" aria-label="Sección 2">
+    <div class="mascota">🧠</div>
+    <h2><span class="section-number">2</span>Cápsulas de Micro-Learning</h2>
+    <p class="stagger">Reemplazamos los videos corporativos costosos y las presentaciones tediosas por <strong>cápsulas visuales de aprendizaje</strong>. El cerebro retiene un 60% más de información cuando se divide en conceptos cortos y al grano.</p>
+
+    <div class="grid-2 stagger" style="margin-top: 20px;">
+      <div class="card" style="border-left-color: var(--azul-claro); text-align: center; padding: 24px 16px;">
+        <div style="font-size: 2.5rem; margin-bottom: 10px;">📉</div>
+        <h4 style="color: var(--azul-oscuro);">Menos Texto</h4>
+        <p style="font-size: 0.85rem; color: var(--texto-secondary); margin: 0;">Transformamos manuales de 50 páginas en infografías y viñetas interactivas fáciles de escanear visualmente.</p>
+      </div>
+      <div class="card" style="border-left-color: var(--naranja); text-align: center; padding: 24px 16px;">
+        <div style="font-size: 2.5rem; margin-bottom: 10px;">⏱️</div>
+        <h4 style="color: var(--naranja);">Mayor Agilidad</h4>
+        <p style="font-size: 0.85rem; color: var(--texto-secondary); margin: 0;">Reducimos inducciones de 2 horas a experiencias de 15 minutos, optimizando el tiempo "en blanco" de los contratistas.</p>
+      </div>
+    </div>
+
+    <div class="emergency-banner stagger" style="background: var(--azul-oscuro); margin-top: 10px; box-shadow: var(--shadow-md);">
+      <span class="e-ico">⚡</span>
+      <div class="e-text">
+        <strong style="color: var(--azul-bright);">Directo a la Operación</strong>
+        Garantizamos que el trabajador comprenda el riesgo y la norma sin rodeos, preparándolo rápidamente para firmar su permiso de trabajo e ingresar a planta.
+      </div>
+    </div>
+  </section>
+
+  <section data-title="Políticas Corporativas" aria-label="Sección 3">
+    <div class="mascota">📑</div>
+    <h2><span class="section-number">3</span>Manejo Inteligente de Políticas</h2>
+    <p class="stagger">En lugar de obligar al usuario a leer sábanas de texto interminables, estructuramos las políticas normativas en formato de acordeón desplegable (UX friendly).</p>
+
+    <details class="stagger">
+      <summary>📌 Política Integral HSEQ (Personalizable)</summary>
+      <p>Aquí resumimos los puntos clave de su política corporativa. El usuario solo ve el texto cuando hace clic, manteniendo la pantalla limpia.</p>
+      <p><a href="#" onclick="event.preventDefault();">📄 Enlace simulado a su documento oficial →</a></p>
+    </details>
+
+    <details class="stagger">
+      <summary>🚫 Política de Prevención SPA</summary>
+      <p>Podemos destacar las normas críticas como: <strong>Cero alcohol · Cero drogas.</strong></p>
+      <p><a href="#" onclick="event.preventDefault();">📄 Enlace simulado al PDF →</a></p>
+    </details>
+
+    <div class="emergency-banner stagger" style="margin-top:20px;">
+      <span class="e-ico">💡</span>
+      <div class="e-text">
+        <strong>Reducción de sobrecarga cognitiva</strong>
+        El diseño por componentes colapsables aumenta la probabilidad de lectura real en un 40% comparado con un PDF tradicional.
+      </div>
+    </div>
+  </section>
+
+  <section data-title="Matrices de Riesgo Visuales" aria-label="Sección 4">
+    <div class="mascota">⚠️</div>
+    <h2><span class="section-number">4</span>Peligros y Riesgos Generales</h2>
+    <p class="stagger">Digitalizamos su matriz IPERC (Identificación de Peligros y Evaluación de Riesgos y Controles). Asignamos etiquetas visuales (ALTO, MEDIO) para que el trabajador entienda de inmediato la criticidad.</p>
+
+    <details class="stagger" open>
+      <summary>⚡ Riesgo Eléctrico <span class="risk-tag" style="background:#fef2f2; color:#dc2626;">ALTO RIESGO</span></summary>
+      <p>Explicación del riesgo específico de su planta. Ejemplo: Presencia de subestaciones, tableros o generadores.</p>
+      <span class="risk-preventiva">✅ Medida de Control: Esta sección destaca visualmente qué debe hacer el trabajador para evitar un accidente.</span>
+    </details>
+
+    <details class="stagger">
+      <summary>⚙️ Riesgos Mecánicos <span class="risk-tag" style="background:#fef2f2; color:#dc2626;">ALTO RIESGO</span></summary>
+      <p>Adaptable a su industria: maquinaria pesada, bandas transportadoras, etc.</p>
+      <span class="risk-preventiva">✅ Medida de Control: "Mantente fuera del alcance de partes móviles y respeta guardas".</span>
+    </details>
+
+    <details class="stagger">
+      <summary>☀️ Estrés Térmico / Biológico <span class="risk-tag" style="background:#fffbeb; color:#d97706;">RIESGO MEDIO</span></summary>
+      <p>Personalización según el clima, ubicación geográfica o tipo de operación específica de sus instalaciones.</p>
+      <span class="risk-preventiva">✅ Medida de Control: Uso de bloqueador solar, pausas activas o protocolos de hidratación.</span>
+    </details>
+  </section>
+
+  <section data-title="Cultura Organizacional" aria-label="Sección 5">
+    <div class="mascota">🛡️</div>
+    <h2><span class="section-number">5</span>Reglas de Vida / Reglas de Oro</h2>
+    <p class="stagger">Convertimos las típicas listas de reglas en "Tarjetas" visuales fáciles de leer. Esto asegura que el "ADN" de seguridad de su empresa quede claro.</p>
+
+    <div class="rules-grid">
+      <div class="rule-card stagger">
+        <div class="rule-num">1</div>
+        <h4>Personalización Total</h4>
+        <ul>
+          <li>Adaptamos el número de reglas a su corporativo (3, 5, 10, etc.).</li>
+          <li>Utilizamos los iconos y lenguaje propios de su organización.</li>
+        </ul>
+      </div>
+      <div class="rule-card stagger">
+        <div class="rule-num">2</div>
+        <h4>Jerarquía Visual</h4>
+        <ul>
+          <li>Las tarjetas permiten dividir la información compleja en balas (bullet points).</li>
+          <li>Mejora la retención de lectura en dispositivos móviles.</li>
+        </ul>
+      </div>
+      <div class="rule-card stagger" style="border-top-color: var(--naranja);">
+        <div class="rule-num" style="background: var(--naranja);">!</div>
+        <h4>Poder de Detener el Trabajo</h4>
+        <ul>
+          <li>Podemos destacar reglas críticas con colores corporativos (ej. Naranja para la regla de "Detener actividades inseguras").</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section data-title="Flujos y Procedimientos" aria-label="Sección 6">
+    <div class="mascota">📋</div>
+    <h2><span class="section-number">6</span>Flujos de Trabajo Visuales</h2>
+    <p class="stagger">Explicar procedimientos complejos (como Permisos de Trabajo o LOTO) en texto plano es ineficaz. Utilizamos componentes de <strong>líneas de tiempo conectadas</strong> para explicar el paso a paso operacional.</p>
+
+    <h4 class="stagger" style="margin-top: 20px;">Ejemplo: Flujo de Autorización</h4>
+    <div class="proceso-steps stagger">
+      <div class="paso-item">
+        <div class="paso-num">1</div>
+        <div class="paso-body">
+          <strong>Paso Uno: Planificación</strong>
+          <span>Explicamos quién solicita y prepara el área.</span>
+        </div>
+      </div>
+      <div class="paso-item">
+        <div class="paso-num">2</div>
+        <div class="paso-body">
+          <strong>Paso Dos: Firmas y Autorizaciones</strong>
+          <span>Aclaramos qué roles internos (ej. Autoridad de Área) deben aprobar la tarea.</span>
+        </div>
+      </div>
+      <div class="paso-item">
+        <div class="paso-num">3</div>
+        <div class="paso-body">
+          <strong>Paso Tres: Ejecución Segura</strong>
+          <span>El usuario entiende que este paso requiere el documento físico en sitio.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card stagger" style="border-left-color: var(--verde);">
+      <h4>🎯 Beneficio Corporativo</h4>
+      <p style="margin:0;">Disminuye los errores procedimentales de los contratistas al darles una guía visual clara de *cómo* funcionan las aprobaciones en su empresa antes de llegar a la planta.</p>
+    </div>
+  </section>
+
+  <section data-title="Gamificación (Caso 1)" aria-label="Sección 7">
+    <div class="mascota">🎮</div>
+    <h2><span class="section-number">7</span>Gamificación: Permisos de Trabajo</h2>
+    <p class="stagger">El cerebro humano aprende mejor interactuando. Rompemos la monotonía con pequeños retos que evalúan la comprensión <strong>en tiempo real</strong>.</p>
+    
+    <div class="emergency-banner stagger" style="background: linear-gradient(135deg, var(--azul-medio), var(--azul-oscuro));">
+      <span class="e-ico">💡</span>
+      <div class="e-text">
+        <strong>Feedback instantáneo:</strong> Si el usuario se equivoca, el sistema emite un sonido, vibra (en celulares) y explica el error.
+      </div>
+    </div>
+
+    <div class="game-container stagger" style="border-color: var(--naranja);">
+      <div class="game-title">Juego Demo: Identificación de Riesgos</div>
+      <p style="font-size: 0.9rem; margin-bottom: 15px;">Instrucción: Clasifique la siguiente tarea (Pruebe equivocarse a propósito).</p>
+      
+      <div id="game2-item-text" class="game-item" style="color: var(--azul-oscuro);">Cargando...</div>
+      
+      <div class="game-bins" id="game2-bins">
+        <div class="game-bin rutina" data-risk="rutina">Tarea de Rutina</div>
+        <div class="game-bin permiso" data-risk="permiso">Alto Riesgo (Exige Permiso)</div>
+      </div>
+
+      <div id="game2-feedback" class="game-feedback"></div>
+    </div>
+  </section>
+
+  <section data-title="Gamificación (Caso 2)" aria-label="Sección 8">
+    <div class="mascota">♻️</div>
+    <h2><span class="section-number">8</span>Gamificación: Gestión Ambiental</h2>
+    <p class="stagger">Podemos programar la lógica de los mini-juegos para cualquier temática corporativa. Este ejemplo enseña la separación de residuos según la norma de su país.</p>
+
+    <div class="residuo-grid" style="margin-bottom: 30px;">
+      <div class="residuo-card r-blanco stagger">
+        <div class="r-ico">♻️</div>
+        <h4>BLANCO</h4>
+        <p>Aprovechables</p>
+      </div>
+      <div class="residuo-card r-verde stagger">
+        <div class="r-ico">🌿</div>
+        <h4>VERDE</h4>
+        <p>Orgánicos</p>
+      </div>
+      <div class="residuo-card r-negro stagger">
+        <div class="r-ico">🗑️</div>
+        <h4>NEGRO</h4>
+        <p>No Aprovechables</p>
+      </div>
+      <div class="residuo-card r-rojo stagger">
+        <div class="r-ico">☣️</div>
+        <h4>ROJO</h4>
+        <p>Peligrosos</p>
+      </div>
+    </div>
+
+    <div class="game-container stagger">
+      <div class="game-title">Juego Demo: Reciclaje</div>
+      <p style="font-size: 0.9rem; margin-bottom: 15px;">Toca la caneca correcta para limpiar el residuo.</p>
+      <div id="game-item-text" class="game-item">Cargando...</div>
+      <div class="game-bins" id="game-bins">
+        <div class="game-bin blanco" data-bin="blanco">Blanco</div>
+        <div class="game-bin verde" data-bin="verde">Verde</div>
+        <div class="game-bin negro" data-bin="negro">Negro</div>
+        <div class="game-bin rojo" data-bin="rojo">Rojo</div>
+      </div>
+      <div id="game-feedback" class="game-feedback"></div>
+    </div>
+  </section>
+
+  <section data-title="Atención de Emergencias" aria-label="Sección 9">
+    <div class="mascota">🚨</div>
+    <h2><span class="section-number">9</span>Módulos de Emergencia Adaptables</h2>
+    
+    <div class="card stagger" style="border-left-color: var(--rojo); background:#fffdfa;">
+      <h4 style="color: var(--rojo); margin-bottom: 16px;">🚨 Protocolos Específicos</h4>
+      <p style="font-size: 0.9rem;">Podemos modelar sus flujos de atención a emergencias médicas, derrames químicos o incendios. Mostramos el <strong>paso a paso visual</strong> exacto que su brigada espera de un contratista o visitante.</p>
+      <div class="proceso-steps" style="margin-bottom: 0;">
+        <div class="paso-item">
+          <div class="paso-num" style="background: var(--rojo);">1</div>
+          <div class="paso-body">
+            <strong>Proteja su vida</strong>
+            <span>Detenga labores y evalúe el entorno.</span>
+          </div>
+        </div>
+        <div class="paso-item" style="padding-bottom: 0;">
+          <div class="paso-num" style="background: var(--rojo);">2</div>
+          <div class="paso-body">
+            <strong>Active la cadena de llamadas</strong>
+            <span>Comuníquese con los números de emergencia definidos.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="extintor-container" style="margin-top: 20px;">
+      <div class="extintor-card ext-abc stagger">
+        <h4>Componentes Gráficos</h4>
+        <div class="extintor-uso">Creamos tarjetas visuales (como este extintor) para explicar equipos de seguridad específicos.</div>
+      </div>
+      <div class="extintor-card ext-agua stagger">
+        <h4>Directorios Embebidos</h4>
+        <div class="extintor-uso">Podemos integrar botones de llamada directa a su central de monitoreo.</div>
+      </div>
+    </div>
+  </section>
+
+  <section data-title="Planos y Mapas" aria-label="Sección 10">
+    <div class="mascota">🗺️</div>
+    <h2><span class="section-number">10</span>Planos de Evacuación</h2>
+    <p class="stagger">Insertamos la cartografía de sus instalaciones para que los visitantes conozcan el entorno antes de pisar el sitio.</p>
+
+    <div class="plano-container stagger" style="padding: 50px; background: #f8fafc; border-color: var(--azul-medio);">
+      <h3 style="color: var(--azul-medio);">[ESPACIO PARA SU PLANO DE EVACUACIÓN]</h3>
+      <p style="color: var(--texto-secondary); font-size: 0.85rem;">Las imágenes pueden contar con funcionalidad de "zoom" si es requerido por el cliente.</p>
+    </div>
+
+    <div class="card stagger" style="border-left-color: var(--verde);">
+      <h4>✅ Ubicación de Puntos Clave</h4>
+      <ul style="margin:0;">
+        <li>Zonas de encuentro.</li>
+        <li>Kits de derrames.</li>
+        <li>Rutas vehiculares y peatonales autorizadas.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section data-title="Herramientas y Reportes" aria-label="Sección 11">
+    <div class="mascota">📱</div>
+    <h2><span class="section-number">11</span>Herramientas de Reporte (QR)</h2>
+    <p class="stagger">Fomentamos la cultura del reporte de Actos y Condiciones Inseguras facilitando el acceso a sus plataformas existentes desde la inducción.</p>
+
+    <div class="grid-2 stagger" style="margin-bottom: 20px;">
+      <div class="card" style="border-left-color: var(--naranja);">
+        <h4>📢 ¿Qué reportar?</h4>
+        <p style="font-size:0.85rem; color: var(--texto-secondary);">Enseñamos al contratista qué y cómo reportar según el formato HSEQ de su organización.</p>
+      </div>
+      <div class="card" style="border-left-color: var(--verde);">
+        <h4>🎯 Integración Fluida</h4>
+        <p style="font-size:0.85rem; color: var(--texto-secondary);">Conectamos la inducción con Google Forms, Typeform, Office 365 o su Software HSEQ interno.</p>
+      </div>
+    </div>
+
+    <div class="qr-box stagger">
+      <p>Escanee para reportar (Ejemplo):</p>
+      <div style="background: #e2e8f0; width: 150px; height: 150px; margin: 0 auto; display: flex; align-items: center; justify-content: center; font-size: 3rem; border-radius: 12px;">🔳</div>
+      <p class="qr-hint">Permite al usuario guardar el QR en su celular antes de ir a planta.</p>
+    </div>
+  </section>
+
+  <section id="checklist-section" data-title="Validación y Gateways" aria-label="Sección 12">
+    <div class="mascota">🔒</div>
+    <h2><span class="section-number">12</span>Barreras de Cumplimiento (Checklist)</h2>
+    <p class="stagger">Esta es una característica clave: <strong>El usuario no puede avanzar a la evaluación final hasta no marcar obligatoriamente cada punto de este compromiso.</strong> Garantiza responsabilidad legal y HSEQ.</p>
+
+    <div class="checklist-count stagger" id="checkCount">0 de 4 completados</div>
+    <div class="checklist-progress stagger">
+      <div class="checklist-progress-bar" id="checkProgressBar" style="width:0%"></div>
+    </div>
+
+    <ul class="checklist-list" role="group" aria-label="Lista de verificación obligatoria">
+      <li id="cli-0" class="stagger"><label><input type="checkbox" class="check-item"><span>Comprendo la obligatoriedad de usar el EPP suministrado.</span></label></li>
+      <li id="cli-1" class="stagger"><label><input type="checkbox" class="check-item"><span>Acepto someterme a pruebas de alcoholimetría si son requeridas.</span></label></li>
+      <li id="cli-2" class="stagger"><label><input type="checkbox" class="check-item"><span>Conozco la ubicación de los puntos de encuentro por mi área asignada.</span></label></li>
+      <li id="cli-3" class="stagger"><label><input type="checkbox" class="check-item"><span>Me comprometo a cumplir las 10 Reglas de Vida de la compañía.</span></label></li>
+    </ul>
+
+    <div id="mensaje-alerta" aria-live="assertive"></div>
+    <p class="stagger" style="margin-top:15px; font-size: 0.85rem; color: var(--rojo);"><em>Intente presionar "Siguiente" sin marcar todas las casillas para ver la barrera de seguridad en acción.</em></p>
+  </section>
+
+  <section data-title="Cierre y Evaluación" aria-label="Sección 13">
+    <div class="cierre-hero">
+      <span class="cierre-trophy">📈</span>
+      <h2 style="color: var(--azul-oscuro);">Evaluación y Métricas</h2>
+      <p>Una inducción no sirve si no deja evidencia. <strong>Conectamos la plataforma final con evaluaciones certificables.</strong></p>
+    </div>
+
+    <div class="video-grid">
+      <div class="video-card stagger">
+        <div class="v-ico">📊</div>
+        <h4>Analítica de Datos</h4>
+        <p style="font-size:0.82rem; color: var(--texto-secondary);">Integración con herramientas que emiten puntajes, correos automáticos al supervisor y certificados en PDF.</p>
+      </div>
+      <div class="video-card stagger">
+        <div class="v-ico">📱</div>
+        <h4>100% Accesible</h4>
+        <p style="font-size:0.82rem; color: var(--texto-secondary);">El módulo está alojado en servidores rápidos, listo para abrirse mediante un enlace en WhatsApp o escanearse en la portería.</p>
+      </div>
+    </div>
+
+    <div style="text-align: center; padding: 28px 0 10px;">
+      <p style="color: var(--texto-secondary); font-size:0.88rem; margin-bottom: 18px;">Podemos redirigir este botón al examen oficial de su compañía:</p>
+      <a class="final-button" href="#" onclick="event.preventDefault(); alert('Aquí redirigimos al examen de su empresa (Google Forms, Typeform, LMS).');">
+        ✅ Presentar Evaluación Oficial
+      </a>
+    </div>
+  </section>
+
+  <div class="swipe-hint" id="swipeHint">👉 Desliza para navegar</div>
+  <nav class="nav-buttons" aria-label="Navegación entre secciones">
+    <button class="nav-btn nav-btn-prev" id="btnAnterior" aria-label="Ir a sección anterior">← Anterior</button>
+    <div class="nav-step-counter" id="stepCounter" aria-live="polite">Sección 1 de 13</div>
+    <button class="nav-btn" id="btnSiguiente" aria-label="Ir a siguiente sección">Siguiente →</button>
+  </nav>
+
+</main>
+
+<script>
+(function() {
+  'use strict';
+
+  // ======= STATE =======
+  let current = 0;
+  let direction = 'forward'; // 'forward' | 'backward'
+  const visited = new Set([0]);
+
+  // ======= DOM REFS =======
+  const sections = document.querySelectorAll('section');
+  const btnAnterior = document.getElementById('btnAnterior');
+  const btnSiguiente = document.getElementById('btnSiguiente');
+  const barraProgreso = document.getElementById('barraProgreso');
+  const progressPct = document.getElementById('progressPct');
+  const checklistSection = document.getElementById('checklist-section');
+  const headerBadge = document.getElementById('headerBadge');
+  const headerSectionName = document.getElementById('headerSectionName');
+  const stepCounter = document.getElementById('stepCounter');
+  const navDotsContainer = document.getElementById('navDots');
+  const liveAnnouncer = document.getElementById('liveAnnouncer');
+  const mainContainer = document.getElementById('mainContainer');
+  const swipeHint = document.getElementById('swipeHint');
+
+  // ======= AUDIO ENGINE (Web Audio API) =======
+  const AudioEngine = {
+    ctx: null,
+    enabled: true,
+
+    init() {
+      if (this.ctx) return;
+      try {
+        this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+      } catch(e) {
+        this.enabled = false;
+      }
+    },
+
+    play(type) {
+      if (!this.enabled || !this.ctx) return;
+      if (this.ctx.state === 'suspended') this.ctx.resume();
+
+      switch(type) {
+        case 'next': this._playTone([520, 680], 0.06, 'sine', 0.12); break;
+        case 'prev': this._playTone([480, 380], 0.05, 'sine', 0.1); break;
+        case 'check': this._playTone([600, 800], 0.04, 'sine', 0.08); break;
+        case 'complete': this._playChord([523, 659, 784, 1047], 0.08, 0.35); break;
+        case 'error': this._playTone([300, 200], 0.06, 'square', 0.15); break;
+        case 'open': this._playTone([440, 550], 0.03, 'sine', 0.06); break;
+      }
+    },
+
+    _playTone(freqs, vol, wave, dur) {
+      const now = this.ctx.currentTime;
+      const gain = this.ctx.createGain();
+      gain.connect(this.ctx.destination);
+      gain.gain.setValueAtTime(vol, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+      freqs.forEach((f, i) => {
+        const osc = this.ctx.createOscillator();
+        osc.type = wave;
+        osc.frequency.setValueAtTime(f, now + i * dur * 0.4);
+        osc.connect(gain);
+        osc.start(now + i * dur * 0.35);
+        osc.stop(now + dur + 0.05);
+      });
+    },
+
+    _playChord(freqs, vol, dur) {
+      const now = this.ctx.currentTime;
+      freqs.forEach((f, i) => {
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(f, now);
+        gain.gain.setValueAtTime(0, now);
+        gain.gain.linearRampToValueAtTime(vol, now + 0.04 + i * 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now + i * 0.04);
+        osc.stop(now + dur + 0.1);
+      });
+    }
+  };
+
+  document.addEventListener('click', () => AudioEngine.init(), { once: true });
+  document.addEventListener('touchstart', () => AudioEngine.init(), { once: true });
+
+  // ======= BUILD NAV DOTS =======
+  sections.forEach((sec, i) => {
+    const dot = document.createElement('button');
+    dot.className = 'nav-dot' + (i === 0 ? ' active' : '');
+    const title = sec.dataset.title || ('Sección ' + (i + 1));
+    dot.setAttribute('aria-label', title);
+    dot.title = title;
+    dot.onclick = () => goTo(i);
+    navDotsContainer.appendChild(dot);
+  });
+
+  // ======= GAME 1: AMBIENTAL =======
+  const wasteItems = [
+    { text: "Botella de plástico limpia 🥤", bin: "blanco" },
+    { text: "Servilleta usada 🧻", bin: "negro" },
+    { text: "Cáscara de plátano 🍌", bin: "verde" },
+    { text: "Trapo con aceite de motor 🛢️", bin: "rojo" }
+  ];
+  let currentGameIndex = 0;
+
+  function initGame1() {
+    currentGameIndex = 0;
+    updateGame1UI();
+  }
+
+  function updateGame1UI() {
+    const itemEl = document.getElementById("game-item-text");
+    const binsEl = document.getElementById("game-bins");
+    const feedbackEl = document.getElementById("game-feedback");
+    
+    if (!itemEl) return;
+
+    if (currentGameIndex >= wasteItems.length) {
+      itemEl.innerHTML = "🎉 ¡Excelente demostración de gamificación!";
+      itemEl.style.color = "var(--verde)";
+      binsEl.style.display = "none";
+      feedbackEl.textContent = "";
+      AudioEngine.play('complete');
+      return;
+    }
+    
+    itemEl.style.color = "var(--naranja)";
+    itemEl.textContent = wasteItems[currentGameIndex].text;
+    binsEl.style.display = "flex";
+    feedbackEl.textContent = "";
+  }
+
+  function checkBin(selectedBin) {
+    const correctBin = wasteItems[currentGameIndex].bin;
+    const feedbackEl = document.getElementById("game-feedback");
+    const itemEl = document.getElementById("game-item-text");
+
+    if (selectedBin === correctBin) {
+      feedbackEl.style.color = "var(--verde)";
+      feedbackEl.textContent = "¡Correcto! ✅ (Refuerzo positivo)";
+      AudioEngine.play('check');
+      
+      itemEl.style.transform = "scale(0.8)";
+      setTimeout(() => {
+        currentGameIndex++;
+        itemEl.style.transform = "scale(1)";
+        updateGame1UI();
+      }, 700);
+    } else {
+      feedbackEl.style.color = "var(--rojo)";
+      feedbackEl.textContent = "Error ❌ (Mecanismo de corrección inmediata)";
+      AudioEngine.play('error');
+      
+      itemEl.style.animation = 'shake 0.4s';
+      setTimeout(() => itemEl.style.animation = '', 400);
+      if (navigator.vibrate) navigator.vibrate(200);
+    }
+  }
+
+  // Attach event listeners for Game 1 safely
+  document.querySelectorAll('#game-bins [data-bin]').forEach(btn => {
+    btn.addEventListener('click', (e) => checkBin(e.target.dataset.bin));
+  });
+
+
+  // ======= GAME 2: PERMISOS DE TRABAJO =======
+  const riskItems = [
+    { text: "Soldadura cerca a tanques 🔥", type: "permiso" },
+    { text: "Inspección visual del área 👀", type: "rutina" }
+  ];
+  let currentRiskIndex = 0;
+
+  function initGame2() {
+    currentRiskIndex = 0;
+    updateGame2UI();
+  }
+
+  function updateGame2UI() {
+    const itemEl = document.getElementById("game2-item-text");
+    const binsEl = document.getElementById("game2-bins");
+    const feedbackEl = document.getElementById("game2-feedback");
+    
+    if(!itemEl) return;
+
+    if (currentRiskIndex >= riskItems.length) {
+      itemEl.innerHTML = "🛡️ ¡Dinámica completada con éxito!";
+      itemEl.style.color = "var(--verde)";
+      binsEl.style.display = "none";
+      feedbackEl.textContent = "";
+      AudioEngine.play('complete');
+      return;
+    }
+    
+    itemEl.style.color = "var(--azul-oscuro)";
+    itemEl.textContent = riskItems[currentRiskIndex].text;
+    binsEl.style.display = "flex";
+    feedbackEl.textContent = "";
+  }
+
+  function checkRisk(selectedType) {
+    const correctType = riskItems[currentRiskIndex].type;
+    const feedbackEl = document.getElementById("game2-feedback");
+    const itemEl = document.getElementById("game2-item-text");
+
+    if (selectedType === correctType) {
+      feedbackEl.style.color = "var(--verde)";
+      feedbackEl.textContent = "¡Bien clasificado! ✅";
+      AudioEngine.play('check');
+      
+      itemEl.style.transform = "scale(0.8)";
+      setTimeout(() => {
+        currentRiskIndex++;
+        itemEl.style.transform = "scale(1)";
+        updateGame2UI();
+      }, 700);
+    } else {
+      feedbackEl.style.color = "var(--rojo)";
+      feedbackEl.textContent = "Sistema corrige el error y enseña ❌";
+      AudioEngine.play('error');
+      
+      itemEl.style.animation = 'shake 0.4s';
+      setTimeout(() => itemEl.style.animation = '', 400);
+      if (navigator.vibrate) navigator.vibrate(200);
+    }
+  }
+
+  document.querySelectorAll('#game2-bins [data-risk]').forEach(btn => {
+    btn.addEventListener('click', (e) => checkRisk(e.target.dataset.risk));
+  });
+
+  // ======= CHECKLIST =======
+  function updateChecklist() {
+    const items = checklistSection.querySelectorAll('.check-item');
+    const total = items.length;
+    const done = Array.from(items).filter(cb => cb.checked).length;
+
+    const bar = document.getElementById('checkProgressBar');
+    const count = document.getElementById('checkCount');
+    if (bar) bar.style.width = (done / total * 100) + '%';
+    if (count) count.textContent = done + ' de ' + total + ' completados';
+
+    items.forEach((cb, idx) => {
+      const li = document.getElementById('cli-' + idx);
+      if (li) li.classList.toggle('checked-ok', cb.checked);
+    });
+
+    if (done === total) {
+      const areaMensaje = document.getElementById('mensaje-alerta');
+      if (areaMensaje) areaMensaje.innerHTML = '';
+    }
+  }
+
+  checklistSection.querySelectorAll('.check-item').forEach(cb => {
+    cb.addEventListener('change', () => {
+      AudioEngine.play('check');
+      updateChecklist();
+
+      const items = checklistSection.querySelectorAll('.check-item');
+      const done = Array.from(items).filter(c => c.checked).length;
+      if (done === items.length) {
+        setTimeout(() => AudioEngine.play('complete'), 200);
+      }
+    });
+  });
+
+  // ======= SECTION TRANSITION =======
+  function show(index) {
+    const oldSection = sections[current !== index ? current : -1];
+
+    sections.forEach((s, i) => {
+      if (i === index) {
+        s.classList.remove('exit-left', 'exit-right');
+        s.classList.add('active');
+        s.removeAttribute('hidden');
+      } else {
+        s.classList.remove('active', 'exit-left', 'exit-right');
+        s.setAttribute('hidden', '');
+      }
+    });
+
+    btnAnterior.style.visibility = index === 0 ? 'hidden' : 'visible';
+    btnSiguiente.style.display = index === sections.length - 1 ? 'none' : 'inline-flex';
+
+    // Progress bar
+    const pct = Math.round((index + 1) / sections.length * 100);
+    barraProgreso.style.width = pct + '%';
+    barraProgreso.setAttribute('aria-valuenow', pct);
+    progressPct.textContent = pct + '%';
+    progressPct.classList.add('visible');
+    clearTimeout(progressPct._timer);
+    progressPct._timer = setTimeout(() => progressPct.classList.remove('visible'), 1500);
+
+    // Header info
+    headerBadge.textContent = (index + 1) + ' / ' + sections.length;
+    headerSectionName.textContent = sections[index].dataset.title || '';
+    stepCounter.textContent = 'Sección ' + (index + 1) + ' de ' + sections.length;
+
+    // Nav dots
+    const dots = document.querySelectorAll('.nav-dot');
+    dots.forEach((d, i) => {
+      d.classList.toggle('active', i === index);
+      d.classList.toggle('visited', visited.has(i) && i !== index);
+    });
+
+    visited.add(index);
+
+    const title = sections[index].dataset.title || ('Sección ' + (index + 1));
+    liveAnnouncer.textContent = 'Sección ' + (index + 1) + ' de ' + sections.length + ': ' + title;
+
+    sections[index].setAttribute('tabindex', '-1');
+    setTimeout(() => sections[index].focus({ preventScroll: true }), 100);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    if (swipeHint && index > 0) swipeHint.style.display = 'none';
+
+    // Inicializar juegos dinámicamente si entran a la sección respectiva
+    if (index === 6) initGame2(); // Sección 7 (índice 6)
+    if (index === 7) initGame1(); // Sección 8 (índice 7)
+  }
+
+  function goTo(index) {
+    if (index === current) return;
+    
+    // Checklist gate block
+    if (current === Array.from(sections).indexOf(checklistSection) && index > current) {
+      const checkboxes = checklistSection.querySelectorAll('.check-item');
+      const allChecked = Array.from(checkboxes).every(cb => cb.checked);
+      if (!allChecked) {
+        AudioEngine.play('error');
+        const areaMensaje = document.getElementById('mensaje-alerta');
+        if (!areaMensaje.querySelector('.advertencia-checklist')) {
+          areaMensaje.innerHTML = "<div class='advertencia-checklist'>⚠️ Demostración: El sistema bloquea el avance hasta completar las verificaciones.</div>";
+        }
+        return;
+      }
+    }
+
+    direction = index > current ? 'forward' : 'backward';
+    AudioEngine.play(direction === 'forward' ? 'next' : 'prev');
+    current = index;
+    show(current);
+  }
+
+  function nextSection() {
+    if (sections[current] === checklistSection) {
+      const checkboxes = checklistSection.querySelectorAll('.check-item');
+      const allChecked = Array.from(checkboxes).every(cb => cb.checked);
+      const areaMensaje = document.getElementById('mensaje-alerta');
+
+      if (!allChecked) {
+        AudioEngine.play('error');
+        if (!areaMensaje.querySelector('.advertencia-checklist')) {
+          areaMensaje.innerHTML = "<div class='advertencia-checklist'>⚠️ Demostración: Debe marcar todas las casillas para simular el compromiso del empleado.</div>";
+        }
+        return;
+      } else {
+        areaMensaje.innerHTML = '';
+      }
+    }
+
+    if (current < sections.length - 1) {
+      direction = 'forward';
+      AudioEngine.play('next');
+      current++;
+      show(current);
+    }
+  }
+
+  function prevSection() {
+    if (current > 0) {
+      direction = 'backward';
+      AudioEngine.play('prev');
+      current--;
+      show(current);
+    }
+  }
+
+  btnSiguiente.addEventListener('click', nextSection);
+  btnAnterior.addEventListener('click', prevSection);
+
+  // ======= KEYBOARD NAV =======
+  document.addEventListener('keydown', e => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); nextSection(); }
+    if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   { e.preventDefault(); prevSection(); }
+  });
+
+  // ======= SWIPE SUPPORT =======
+  let touchStartX = 0;
+  let touchStartY = 0;
+  let touchStartTime = 0;
+
+  mainContainer.addEventListener('touchstart', e => {
+    touchStartX = e.changedTouches[0].clientX;
+    touchStartY = e.changedTouches[0].clientY;
+    touchStartTime = Date.now();
+  }, { passive: true });
+
+  mainContainer.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    const dy = e.changedTouches[0].clientY - touchStartY;
+    const dt = Date.now() - touchStartTime;
+
+    if (Math.abs(dx) > Math.abs(dy) * 1.5 && Math.abs(dx) > 50 && dt < 500) {
+      if (dx < 0) nextSection();
+      else        prevSection();
+    }
+  }, { passive: true });
+
+  // ======= ACCORDION SOUND =======
+  document.querySelectorAll('details').forEach(d => {
+    d.addEventListener('toggle', () => {
+      if (d.open) AudioEngine.play('open');
+    });
+  });
+
+  // ======= INIT =======
+  show(0);
+  updateChecklist();
+
+  sections.forEach((s, i) => {
+    if (i !== 0) s.setAttribute('hidden', '');
+  });
+
+})();
+</script>
+
+</body>
+</html>
